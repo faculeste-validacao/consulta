@@ -60,10 +60,11 @@
   }
 
   .box {
-    background-color: transparent; /* corrigido para remover a barra */
+    background-color: transparent;
     padding: 20px;
-    margin-top: 30px;
+    margin-top: 40px; /* aumentei o espaçamento */
     border-radius: 5px;
+    text-align: center; /* centraliza o conteúdo */
   }
 
   .button {
@@ -74,6 +75,7 @@
     text-decoration: none;
     border-radius: 5px;
     font-weight: bold;
+    margin-top: 20px; /* espaçamento extra acima do botão */
   }
 
   .button:hover {
@@ -159,17 +161,16 @@
           document.getElementById('info').innerHTML = `<p style="color:red;">${dados.erro}</p>`;
           document.getElementById('pdf').innerHTML = "";
         } else {
-          document.getElementById('info').innerHTML = `
-            <p><strong>Aluno:</strong> ${dados.nome}</p>
-            <p><strong>CPF:</strong> ${dados.cpf}</p>
-            <p><strong>Curso:</strong> ${dados.curso}</p>
-            <p><strong>Matrícula:</strong> ${dados.matricula}</p>
-            <p><strong>Controle:</strong> ${dados.controle}</p>
-          `;
-          document.getElementById('pdf').innerHTML = `
-            <p>Para obter uma cópia do certificado, clique no botão abaixo:</p>
-            <a href="${dados.pdf}" target="_blank" class="button">CERTIFICADO</a>
-          `;
+          document.getElementById('info').innerHTML = 
+            `<p><strong>Aluno:</strong> ${dados.nome}</p>
+             <p><strong>CPF:</strong> ${dados.cpf}</p>
+             <p><strong>Curso:</strong> ${dados.curso}</p>
+             <p><strong>Matrícula:</strong> ${dados.matricula}</p>
+             <p><strong>Controle:</strong> ${dados.controle}</p>`;
+          
+          document.getElementById('pdf').innerHTML = 
+            `<p>Para fazer o download do documento, utilize o botão abaixo:</p>
+             <a href="${dados.pdf}" target="_blank" class="button">Fazer Download de Documento</a>`;
         }
       } catch (erro) {
         document.getElementById('info').innerHTML = "<p style='color:red;'>Erro ao buscar os dados. Verifique o código ou tente novamente.</p>";
@@ -178,3 +179,4 @@
   </script>
 </body>
 </html>
+
