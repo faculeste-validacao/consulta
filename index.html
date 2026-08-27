@@ -177,6 +177,25 @@
       }
     }
   </script>
+  <script>
+    // Obtém os parâmetros existentes na URL
+    const parametros = new URLSearchParams(window.location.search);
+
+    // Obtém o parâmetro "codigo"
+    const codigo = parametros.get("codigo");
+
+    // Verifica se foi recebido algum código
+    if (codigo) {
+        console.log("Código recebido:", codigo);
+
+        // Coloca o código no campo de consulta, caso ele exista
+        const campoCodigo = document.getElementById("codigo");
+
+        if (campoCodigo) {
+            campoCodigo.value = codigo;
+        }
+    }
+</script>
 </body>
 </html>
 
